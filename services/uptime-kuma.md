@@ -69,7 +69,6 @@ After creating the Uptime Kuma administrator account, add monitors gradually:
 
 Use the actual private addresses from the lab's private inventory when creating monitors. Do not publish internal addresses, credentials, cookies, or API tokens in this repository.
 
-
 ## First Monitor: Proxmox Host
 
 - [x] Added a Ping monitor named **Proxmox Host**.
@@ -80,7 +79,6 @@ Use the actual private addresses from the lab's private inventory when creating 
 - [x] Observed current ping below 1 ms.
 
 This confirms that Uptime Kuma can reach the Proxmox host over the home LAN. The percentage reflects the monitor's recorded history at the time of capture, not a long-term availability guarantee.
-
 
 ## Initial Network Monitoring Rollout
 
@@ -99,11 +97,23 @@ The first four LAN monitors were added and showed **Up** in the dashboard screen
 
 The displayed 100% values reflect the monitors' short history at setup time; they are not long-term uptime measurements. Ping latency varies with network and device load. Exact private IP addresses are intentionally kept out of this public documentation.
 
+## Controlled Outage and Recovery Exercise
+
+- [x] Added an HTTP(s) monitor named **Homepage Test** targeting the Homepage service.
+- [x] Configured a 20-second heartbeat interval and one retry.
+- [x] Confirmed the test monitor reported **Up** before the exercise.
+- [x] Stopped only the Homepage Docker container with `sudo docker stop homepage`.
+- [x] Observed Uptime Kuma detect the Homepage outage and change the monitor to **Down**.
+- [x] Restored the service with `sudo docker start homepage`.
+- [x] Confirmed the Homepage Test monitor returned to **Up**.
+
+This controlled test demonstrated service availability monitoring, failure detection, and recovery verification. Only the Homepage container was stopped; Uptime Kuma and the other monitored infrastructure services remained running.
+
 ## Follow-up Monitoring Exercises
 
 - [ ] Observe ping latency trends over a longer period.
 - [ ] Confirm each monitor continues to report Up after host and VM restarts.
-- [ ] Perform a controlled outage test on a safe target and observe the alert/status transition.
+- [ ] Configure a notification channel and test alert delivery.
 
 ## Operational Commands
 
