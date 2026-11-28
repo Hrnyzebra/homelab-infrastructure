@@ -64,6 +64,34 @@ The update process reported that the current user session was running some outda
 - [ ] Practice Linux users, permissions, services, logs, and networking commands.
 
 
+
+## Initial Resource Baseline
+
+Captured after updates and the first reboot using `free -h` and `df -h`.
+
+### Memory (`free -h`)
+
+| Metric | Observed value |
+|---|---:|
+| Total RAM visible to Ubuntu | 1.6 GiB |
+| Used RAM | 359 MiB |
+| Free RAM | 1.1 GiB |
+| Available RAM | 1.3 GiB |
+| Buff/cache | 327 MiB |
+| Swap configured | 2.0 GiB |
+| Swap used | 0 B |
+
+### Filesystems (`df -h`)
+
+| Filesystem | Size | Used | Available | Use |
+|---|---:|---:|---:|---:|
+| Root logical volume (`/`) | 15G | 5.3G | 8.7G | 38% |
+| Boot partition (`/boot`) | 2.0G | 186M | 1.7G | 11% |
+
+The VM was assigned a 32GB virtual disk. The installer created a roughly 15GB root logical volume and left approximately 15GB free in the LVM volume group. The root filesystem can be expanded later if required; no storage change is needed for this initial lab.
+
+**Observation:** At this baseline, Ubuntu has available memory and no swap usage. Continue monitoring resource use as additional services are installed.
+
 ## First SSH Shell Exercises
 
 The first three commands were run successfully from the Windows workstation over SSH.
