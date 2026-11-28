@@ -69,6 +69,18 @@ After creating the Uptime Kuma administrator account, add monitors gradually:
 
 Use the actual private addresses from the lab's private inventory when creating monitors. Do not publish internal addresses, credentials, cookies, or API tokens in this repository.
 
+
+## First Monitor: Proxmox Host
+
+- [x] Added a Ping monitor named **Proxmox Host**.
+- [x] Targeted the Proxmox host's private management IP.
+- [x] Configured a 60-second heartbeat interval.
+- [x] Verified the monitor reports **Up**.
+- [x] Observed 100% availability at the time of the screenshot.
+- [x] Observed current ping below 1 ms.
+
+This confirms that Uptime Kuma can reach the Proxmox host over the home LAN. The percentage reflects the monitor's recorded history at the time of capture, not a long-term availability guarantee.
+
 ## Operational Commands
 
 Run from `/opt/uptime-kuma` on Ubuntu:
