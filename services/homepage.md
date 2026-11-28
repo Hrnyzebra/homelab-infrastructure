@@ -100,6 +100,14 @@ widget:
 
 The application password is not required for this widget in the current local setup because the statistics endpoint responds successfully without authentication. Do not store or publish the application password in this repository. The configured Pi-hole service link points to the Pi-hole admin interface; the widget URL points to the Pi-hole base address.
 
+## Pi-hole Blocklist Improvement
+
+On 2026-11-28, the existing HaGeZi entries were found to have been added as allowlists instead of blocklists. Those entries were removed, and one consolidated HaGeZi Multi PRO list was added correctly as a blocklist:
+
+`https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.txt`
+
+After updating Gravity, Pi-hole reported **320,974 domains** in its Gravity database, up from the previously observed **76,105**. This is a point-in-time count; the actual count can change as the list is updated. The goal is improved ad, tracker, and malicious-domain coverage without unnecessary list duplication or breaking legitimate services.
+
 ## Operational Commands
 
 Run from `/opt/homepage` on Ubuntu:
