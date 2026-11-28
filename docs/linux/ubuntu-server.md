@@ -60,7 +60,7 @@ The update process reported that the current user session was running some outda
 - [x] Verified SSH service is active.
 - [x] Enabled SSH to start automatically at boot.
 - [x] Connected successfully from the Windows workstation using SSH to the Ubuntu VM.
-- [ ] Record a DHCP reservation or configure a stable address through the router.
+- [x] Created a DHCP reservation for the Ubuntu VM in the ASUS router using the VM's ens18 MAC address; retained its current address.
 - [ ] Practice Linux users, permissions, services, logs, and networking commands.
 
 
