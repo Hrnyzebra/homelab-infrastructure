@@ -104,6 +104,38 @@ The first three commands were run successfully from the Windows workstation over
 
 These verify the logged-in account, the machine name, and the current directory in the remote shell.
 
+
+## Process and Resource Monitoring Exercises
+
+The first process-monitoring commands were run successfully over SSH.
+
+### Process list — `ps aux`
+
+- Displayed a snapshot of running processes.
+- Observed core system processes including `systemd`, `sshd`, `cron`, and `systemd-networkd`.
+- Observed kernel worker threads (shown in square brackets, such as `[kworker/...]`).
+
+### Live process monitor — `top`
+
+At the time of the screenshot:
+
+| Metric | Observed value |
+|---|---:|
+| Tasks | 115 total |
+| Running tasks | 1 |
+| Sleeping tasks | 114 |
+| Load average | 0.09, 0.13, 0.09 |
+| CPU idle | 100.0% |
+| Memory total | 1,642 MiB |
+| Memory used | 374.8 MiB |
+| Memory available | 1,276.6 MiB |
+| Swap total | 2,048 MiB |
+| Swap used | 0 MiB |
+
+Press `q` to exit `top`.
+
+**Learning note:** `ps aux` is a point-in-time process listing; `top` continuously refreshes process and resource information. These are useful first-line tools when investigating high CPU or memory usage.
+
 ## Security Notes
 
 Never commit passwords, SSH private keys, authentication tokens, or unredacted configuration files. Review command output and logs before adding them to this public repository. The initial DHCP address is recorded as a lab observation and may change.
