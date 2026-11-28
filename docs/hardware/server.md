@@ -37,7 +37,7 @@ The BIOS reports 8,192MB installed memory and 8,055MB available to the system at
 - [x] BIOS version recorded.
 - [x] Intel Virtualization Technology (VT-x) — enabled in BIOS.
 - [x] Intel VT for Direct I/O (VT-d) — enabled in BIOS.
-- [ ] Check SSD health / extended storage diagnostics.
+- [x] Windows reports the 256GB SK hynix M.2 PCIe SSD HealthStatus as Healthy (basic health status check; full SMART/reliability data not yet reviewed).
 - [ ] Confirm Ethernet port and link operation.
 
 **Privacy:** The service tag and MAC address visible in the BIOS are intentionally not reproduced here.
