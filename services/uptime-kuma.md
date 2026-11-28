@@ -81,6 +81,30 @@ Use the actual private addresses from the lab's private inventory when creating 
 
 This confirms that Uptime Kuma can reach the Proxmox host over the home LAN. The percentage reflects the monitor's recorded history at the time of capture, not a long-term availability guarantee.
 
+
+## Initial Network Monitoring Rollout
+
+The first four LAN monitors were added and showed **Up** in the dashboard screenshot.
+
+| Monitor | Target | Check type | Observed status |
+|---|---|---|---|
+| Proxmox Host | Private Proxmox management address | Ping | Up |
+| Ubuntu Server | Ubuntu VM private address | Ping | Up |
+| ASUS Router | Router gateway address | Ping | Up |
+| Raspberry Pi / Pi-hole | Raspberry Pi private address | Ping | Up |
+
+- [x] Confirmed all four monitors appear on the dashboard.
+- [x] Confirmed all four were reporting 100% at the time of the screenshot.
+- [x] Confirmed the Raspberry Pi / Pi-hole monitor reported a current ping of 117 ms in that snapshot.
+
+The displayed 100% values reflect the monitors' short history at setup time; they are not long-term uptime measurements. Ping latency varies with network and device load. Exact private IP addresses are intentionally kept out of this public documentation.
+
+## Follow-up Monitoring Exercises
+
+- [ ] Observe ping latency trends over a longer period.
+- [ ] Confirm each monitor continues to report Up after host and VM restarts.
+- [ ] Perform a controlled outage test on a safe target and observe the alert/status transition.
+
 ## Operational Commands
 
 Run from `/opt/uptime-kuma` on Ubuntu:
