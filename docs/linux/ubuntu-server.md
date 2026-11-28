@@ -44,10 +44,19 @@ At the first successful login, the Ubuntu welcome screen reported:
 - IPv4 address on ens18: 192.168.50.65
 - 51 updates available immediately after installation
 
+## Initial Updates
+
+- [x] Refreshed package metadata with `sudo apt update`.
+- [x] Installed available updates with `sudo apt upgrade -y`.
+- [x] Update process completed and returned to the shell.
+- [x] Update output reported the running kernel was already up to date.
+- [x] No containers required restarting.
+- [ ] Reboot to refresh the current login session and load any updated services.
+
+The update process reported that the current user session was running some outdated binaries. A reboot is a straightforward way to refresh the VM before starting remote administration.
+
 ## Next Tasks
 
-- [ ] Refresh package metadata and install available updates.
-- [ ] Reboot if the update process requires it.
 - [ ] Verify the SSH service is active.
 - [ ] Connect from the Windows workstation using SSH.
 - [ ] Record a DHCP reservation or configure a stable address through the router.
