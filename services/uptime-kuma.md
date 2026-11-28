@@ -51,6 +51,12 @@ Open the Ubuntu VM's reserved private IP address on port 3001 from a device on t
 
 Do not configure internet-facing router port forwarding for this dashboard. Keep it accessible only from the trusted home network unless a secure remote-access design is deliberately configured later.
 
+## Initial Web Setup
+
+- [x] Opened the Uptime Kuma web dashboard from the main workstation.
+- [x] Completed the initial administrator account setup.
+- [x] Selected SQLite as the database.
+
 ## Initial Monitoring Plan
 
 After creating the Uptime Kuma administrator account, add monitors gradually:
