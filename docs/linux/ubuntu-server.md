@@ -57,7 +57,8 @@ The update process reported that the current user session was running some outda
 
 ## Next Tasks
 
-- [ ] Verify the SSH service is active.
+- [x] Verified SSH service is active.
+- [x] Enabled SSH to start automatically at boot.
 - [ ] Connect from the Windows workstation using SSH.
 - [ ] Record a DHCP reservation or configure a stable address through the router.
 - [ ] Practice Linux users, permissions, services, logs, and networking commands.
