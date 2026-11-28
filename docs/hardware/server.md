@@ -72,6 +72,13 @@ The installer summary showed the configured gateway and DNS resolver. Exact inte
 
 **Update output note:** The message `No /etc/kernel/proxmox-boot-uuids found, skipping ESP sync.` appeared during initramfs generation. Proxmox staff describe this as a notice when the host is not configured to use `proxmox-boot-tool`; it is not by itself an error. Do not initialize or modify EFI partitions solely because of this message. See the [Proxmox staff explanation](https://forum.proxmox.com/threads/update-initramfs-u.153710/).
 
+
+### Boot mode verification
+
+- [x] Host boot mode verified as UEFI (`/sys/firmware/efi` exists).
+- [x] `grub-efi-amd64` package is installed.
+- [x] `grub-pc` package is not installed.
+
 ## Planned Configuration and Upgrades
 
 - Start with a small number of lightweight virtual machines because the installed memory is limited.
