@@ -54,8 +54,9 @@ Do not configure internet-facing router port forwarding for this dashboard.
 ## Next Configuration Tasks
 
 - [ ] Open the Homepage web interface.
-- [ ] Configure service links for Proxmox and Uptime Kuma.
-- [ ] Add links for the ASUS router and Pi-hole.
+- [x] Configure service links for Proxmox and Uptime Kuma.
+- [x] Add links for the ASUS router and Pi-hole.
+- [x] Configure service icons/logos for the listed infrastructure services.
 - [ ] Review Homepage configuration and widgets.
 - [ ] Record a screenshot after dashboard configuration.
 
