@@ -63,6 +63,19 @@ The update process reported that the current user session was running some outda
 - [ ] Record a DHCP reservation or configure a stable address through the router.
 - [ ] Practice Linux users, permissions, services, logs, and networking commands.
 
+
+## First SSH Shell Exercises
+
+The first three commands were run successfully from the Windows workstation over SSH.
+
+| Command | Observed result | What it shows |
+|---|---|---|
+| `whoami` | `tetchy` | Current Linux user |
+| `hostname` | `ubuntu-server` | VM's system hostname |
+| `pwd` | `/home/tetchy` | Current working directory |
+
+These verify the logged-in account, the machine name, and the current directory in the remote shell.
+
 ## Security Notes
 
 Never commit passwords, SSH private keys, authentication tokens, or unredacted configuration files. Review command output and logs before adding them to this public repository. The initial DHCP address is recorded as a lab observation and may change.
