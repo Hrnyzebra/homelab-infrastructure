@@ -136,6 +136,24 @@ Press `q` to exit `top`.
 
 **Learning note:** `ps aux` is a point-in-time process listing; `top` continuously refreshes process and resource information. These are useful first-line tools when investigating high CPU or memory usage.
 
+
+### Sorting processes by resource usage
+
+Commands executed successfully over SSH:
+
+```bash
+ps aux --sort=-%mem | head -10
+ps aux --sort=-%cpu | head -10
+```
+
+- The memory-sorted output showed `fwupd`, `snapd`, `unattended-upgrades`, and `networkd-dispatcher` among the largest memory users at the time of observation.
+- The CPU-sorted output showed very low CPU use across the listed processes, consistent with an otherwise idle VM.
+- `--sort=-%mem` sorts by memory percentage, descending.
+- `--sort=-%cpu` sorts by CPU percentage, descending.
+- `head -10` limits displayed output to the first ten lines.
+
+These are point-in-time snapshots; process rankings will change as workloads run.
+
 ## Security Notes
 
 Never commit passwords, SSH private keys, authentication tokens, or unredacted configuration files. Review command output and logs before adding them to this public repository. The initial DHCP address is recorded as a lab observation and may change.
