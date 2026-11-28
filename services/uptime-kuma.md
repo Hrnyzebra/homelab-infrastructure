@@ -1,0 +1,78 @@
+# Uptime Kuma
+
+## Purpose
+
+Uptime Kuma is the first self-hosted application deployed in the homelab. It provides a web dashboard for monitoring the availability of network devices and services.
+
+## Deployment Environment
+
+| Setting | Value |
+|---|---|
+| Host | Ubuntu Server VM on Proxmox |
+| Proxmox VM ID | 100 |
+| Container name | uptime-kuma |
+| Image | louislam/uptime-kuma:2 |
+| Deployment method | Docker Compose |
+| Web port | 3001/TCP |
+| Persistent data path on VM | /opt/uptime-kuma/data |
+| Compose project directory | /opt/uptime-kuma |
+
+## Deployment Configuration
+
+The Compose file used:
+
+```yaml
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:2
+    container_name: uptime-kuma
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./data:/app/data
+```
+
+## Validation
+
+- [x] Docker Engine installed in Ubuntu Server.
+- [x] Docker Compose plugin installed.
+- [x] `docker compose config` validated the Compose configuration.
+- [x] Uptime Kuma image pulled successfully.
+- [x] Container created and started.
+- [x] `sudo docker compose ps` reported the container as **Up** and **healthy**.
+- [x] TCP port 3001 published on the host.
+
+## Access
+
+Open the Ubuntu VM's reserved private IP address on port 3001 from a device on the home network:
+
+`http://<ubuntu-private-ip>:3001`
+
+Do not configure internet-facing router port forwarding for this dashboard. Keep it accessible only from the trusted home network unless a secure remote-access design is deliberately configured later.
+
+## Initial Monitoring Plan
+
+After creating the Uptime Kuma administrator account, add monitors gradually:
+
+1. Ubuntu VM (for example, ping or HTTP checks).
+2. Proxmox host.
+3. Raspberry Pi / Pi-hole.
+4. ASUS router.
+5. Additional services as they are deployed.
+
+Use the actual private addresses from the lab's private inventory when creating monitors. Do not publish internal addresses, credentials, cookies, or API tokens in this repository.
+
+## Operational Commands
+
+Run from `/opt/uptime-kuma` on Ubuntu:
+
+```bash
+sudo docker compose ps
+sudo docker compose logs -f
+sudo docker compose pull
+sudo docker compose up -d
+sudo docker compose down
+```
+
+The `data` directory is bind-mounted so the application's database and settings persist across container replacement. Back up this directory before making significant upgrades or changes.
