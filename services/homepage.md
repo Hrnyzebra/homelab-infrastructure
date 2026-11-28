@@ -60,6 +60,30 @@ Do not configure internet-facing router port forwarding for this dashboard.
 - [ ] Review Homepage configuration and widgets.
 - [ ] Record a screenshot after dashboard configuration.
 
+
+## Proxmox Live Widget Integration
+
+- [x] Created a dedicated Proxmox read-only group for Homepage.
+- [x] Assigned the `PVEAuditor` role at the datacenter root path with propagation.
+- [x] Created the dedicated `homepage@pve` service account.
+- [x] Created the `homepage@pve!homepage` API token with privilege separation enabled.
+- [x] Assigned the token the `PVEAuditor` role at `/` with propagation.
+- [x] Stored the API token secret locally in `/opt/homepage/.env` with file mode `600`.
+- [x] Passed the secret into the Homepage container through Docker Compose environment configuration.
+- [x] Configured the Proxmox widget in `config/services.yaml`.
+- [x] Verified that the Homepage dashboard displays live Proxmox metrics.
+
+At the time of the verification screenshot, the Proxmox widget displayed:
+
+| Metric | Observed value |
+|---|---:|
+| VMs | 1 / 1 |
+| LXC containers | 0 / 0 |
+| CPU | 5% |
+| Memory | 50% |
+
+These values are a point-in-time screenshot, not a fixed baseline. The API token secret is intentionally not included in this repository. The local `.env` file must remain private and must not be committed.
+
 ## Operational Commands
 
 Run from `/opt/homepage` on Ubuntu:
