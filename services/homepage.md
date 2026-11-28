@@ -84,6 +84,16 @@ At the time of the verification screenshot, the Proxmox widget displayed:
 
 These values are a point-in-time screenshot, not a fixed baseline. The API token secret is intentionally not included in this repository. The local `.env` file must remain private and must not be committed.
 
+
+## Uptime Kuma Widget Integration
+
+- [x] Created an Uptime Kuma status page with slug `homelab`.
+- [x] Added the Homepage Uptime Kuma widget using the base URL and status-page slug.
+- [x] Corrected a malformed URL in `services.yaml` (the port separator must be a colon).
+- [x] Restarted Homepage and verified the widget is displaying successfully.
+
+The status page is intended for access only on the trusted home network. Do not expose it publicly or publish private status-page details in this repository.
+
 ## Operational Commands
 
 Run from `/opt/homepage` on Ubuntu:
