@@ -19,19 +19,9 @@ Homepage is a self-hosted dashboard deployed in the homelab to provide a central
 
 ## Docker Compose Configuration
 
-```yaml
-services:
-  homepage:
-    image: ghcr.io/gethomepage/homepage:latest
-    container_name: homepage
-    restart: unless-stopped
-    ports:
-      - "3000:3000"
-    environment:
-      HOMEPAGE_ALLOWED_HOSTS: 192.168.50.65:3000
-    volumes:
-      - ./config:/app/config
-```
+The Homepage service uses Docker Compose. Sensitive values are stored in the local `.env` file and must not be committed.
+
+The service environment includes the allowed dashboard host and a variable reference for the Proxmox API token secret. The corresponding secret value is kept only in `/opt/homepage/.env`.
 
 ## Deployment Validation
 
@@ -51,15 +41,13 @@ Open Homepage from a device on the trusted home network:
 
 Do not configure internet-facing router port forwarding for this dashboard.
 
-## Next Configuration Tasks
+## Dashboard Configuration
 
-- [ ] Open the Homepage web interface.
-- [x] Configure service links for Proxmox and Uptime Kuma.
-- [x] Add links for the ASUS router and Pi-hole.
-- [x] Configure service icons/logos for the listed infrastructure services.
-- [ ] Review Homepage configuration and widgets.
-- [ ] Record a screenshot after dashboard configuration.
-
+- [x] Opened the Homepage web interface.
+- [x] Configured service links for Proxmox and Uptime Kuma.
+- [x] Added links for the ASUS router and Pi-hole.
+- [x] Configured service icons/logos for the listed infrastructure services.
+- [x] Added and verified live widgets for Proxmox, Uptime Kuma, and Pi-hole.
 
 ## Proxmox Live Widget Integration
 
@@ -84,7 +72,6 @@ At the time of the verification screenshot, the Proxmox widget displayed:
 
 These values are a point-in-time screenshot, not a fixed baseline. The API token secret is intentionally not included in this repository. The local `.env` file must remain private and must not be committed.
 
-
 ## Uptime Kuma Widget Integration
 
 - [x] Created an Uptime Kuma status page with slug `homelab`.
@@ -93,6 +80,25 @@ These values are a point-in-time screenshot, not a fixed baseline. The API token
 - [x] Restarted Homepage and verified the widget is displaying successfully.
 
 The status page is intended for access only on the trusted home network. Do not expose it publicly or publish private status-page details in this repository.
+
+## Pi-hole v6 Widget Integration
+
+The Pi-hole v6 service uses the following Homepage widget configuration in `config/services.yaml`:
+
+```yaml
+widget:
+  type: pihole
+  url: http://<pi-hole-ip>
+  version: 6
+```
+
+- [x] Confirmed the Raspberry Pi is running Pi-hole v6.
+- [x] Added the Pi-hole v6 widget using the Pi-hole base URL and `version: 6`.
+- [x] Tested the Pi-hole statistics endpoint from inside the Homepage container; it returned HTTP 200 without authentication.
+- [x] Removed the unnecessary `key` setting from the widget.
+- [x] Restarted Homepage and verified that live Pi-hole query, blocked-query, and gravity statistics appear on the dashboard.
+
+The application password is not required for this widget in the current local setup because the statistics endpoint responds successfully without authentication. Do not store or publish the application password in this repository. The configured Pi-hole service link points to the Pi-hole admin interface; the widget URL points to the Pi-hole base address.
 
 ## Operational Commands
 
