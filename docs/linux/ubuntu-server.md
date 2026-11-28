@@ -154,6 +154,17 @@ ps aux --sort=-%cpu | head -10
 
 These are point-in-time snapshots; process rankings will change as workloads run.
 
+
+## Docker Installation
+
+- [x] Added Docker's official Ubuntu APT repository and signing key.
+- [x] Refreshed package metadata successfully from Docker's repository.
+- [x] Installed Docker Engine, Docker CLI, containerd, Buildx, and the Docker Compose plugin.
+- [x] Ran the official `hello-world` test image successfully.
+- [x] Confirmed the Docker daemon pulled the image, created a container, and printed `Hello from Docker!`.
+
+**Validation:** `sudo docker run hello-world` completed successfully. Docker Engine is working inside the Ubuntu VM.
+
 ## Security Notes
 
 Never commit passwords, SSH private keys, authentication tokens, or unredacted configuration files. Review command output and logs before adding them to this public repository. The initial DHCP address is recorded as a lab observation and may change.
