@@ -61,6 +61,17 @@ The installer summary showed the configured gateway and DNS resolver. Exact inte
 
 **Subscription notice:** The web interface displayed the standard “No valid subscription” notice. This is expected for a community installation without a paid Proxmox subscription and does not indicate an installation failure.
 
+
+## Initial Host Maintenance
+
+- [x] Disabled the Proxmox enterprise repositories (no paid subscription).
+- [x] Enabled the Proxmox VE no-subscription repository.
+- [x] Kept the Debian Trixie and Trixie security repositories enabled.
+- [x] Refreshed package metadata and applied available updates; the update task reported: "Your System is up-to-date".
+- [ ] Reboot after updates to load the updated kernel and verify the host returns online.
+
+**Update output note:** The message `No /etc/kernel/proxmox-boot-uuids found, skipping ESP sync.` appeared during initramfs generation. Proxmox staff describe this as a notice when the host is not configured to use `proxmox-boot-tool`; it is not by itself an error. Do not initialize or modify EFI partitions solely because of this message. See the [Proxmox staff explanation](https://forum.proxmox.com/threads/update-initramfs-u.153710/).
+
 ## Planned Configuration and Upgrades
 
 - Start with a small number of lightweight virtual machines because the installed memory is limited.
