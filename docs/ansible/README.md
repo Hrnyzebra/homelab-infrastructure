@@ -31,7 +31,10 @@ ansible-lab/
 └── playbooks/
     ├── install-tree.yml
     ├── prepare-managed-hosts.yml
+    ├── deploy-host-info.yml
     └── system-info.yml
+└── templates/
+    └── host-info.j2
 ```
 
 ## Inventory and SSH Configuration
@@ -191,12 +194,80 @@ The Ansible `command` module reports `CHANGED` by default because it cannot infe
 - [x] Successfully created host-specific files on both computers with one playbook.
 - [x] Verified the different operating systems reported by the two hosts.
 
+
+
+## Templates and Handlers
+
+A reusable Jinja2 template was created at `templates/host-info.j2`:
+
+```jinja2
+HOMELAB SERVER INFORMATION
+==========================
+
+Managed by Ansible
+
+Inventory Name: {{ inventory_hostname }}
+Hostname: {{ ansible_facts['hostname'] }}
+Operating System: {{ ansible_facts['distribution'] }}
+OS Version: {{ ansible_facts['distribution_version'] }}
+OS Family: {{ ansible_facts['os_family'] }}
+Python Version: {{ ansible_facts['python_version'] }}
+Management Status: Automatically managed by Ansible
+```
+
+The playbook `playbooks/deploy-host-info.yml` deploys the template to both managed hosts:
+
+```yaml
+---
+- name: Deploy customized host information
+  hosts: all
+
+  tasks:
+    - name: Generate host information file
+      ansible.builtin.template:
+        src: ../templates/host-info.j2
+        dest: /home/tetchy/ansible-managed/host-info.txt
+        owner: tetchy
+        group: tetchy
+        mode: '0644'
+      notify: Report template update
+
+  handlers:
+    - name: Report template update
+      ansible.builtin.debug:
+        msg: "Configuration updated on {{ inventory_hostname }}"
+```
+
+The template was deployed successfully to both hosts. The generated files contained host-specific values:
+- Ubuntu: hostname `ubuntu-server`, Ubuntu 26.04, Python 3.14.4.
+- Raspberry Pi: hostname `zebzypi`, Debian 13.7, Python 3.13.5.
+
+A deliberate change was added to the template to demonstrate handler behavior. On the first deployment after the change, both hosts reported a changed template and the handler ran on both. On a subsequent run, both hosts reported `changed=0` and the handler did not run.
+
+This demonstrates:
+- Jinja2 templates use variables and Ansible facts to generate host-specific files.
+- The `template` module detects differences between the source template and destination file.
+- A `notify` directive queues a named handler when the task changes a file.
+- Handlers run only when notified by a changed task; they do not run on an unchanged deployment.
+
+The handler used in this exercise prints a debug message to demonstrate the trigger behavior. It does not restart or modify a system service.
+
+## Additional Concepts Practiced
+
+- [x] Created and deployed a Jinja2 template to multiple hosts.
+- [x] Used Ansible facts and `inventory_hostname` to generate host-specific content.
+- [x] Used the `ansible.builtin.template` module with explicit ownership and file permissions.
+- [x] Created a handler and connected it to a task with `notify`.
+- [x] Verified that a template change triggered the handler on both hosts.
+- [x] Re-ran the unchanged playbook and verified the handler did not run.
+
 ## Next Learning Milestones
 
-- [ ] Add a second Linux VM or another managed machine when useful.
-- [ ] Learn handlers, templates, conditionals, and tags.
-- [ ] Practice safe package and OS maintenance across both hosts.
+- [x] Add a second managed machine: the physical Raspberry Pi.
+- [x] Learn Jinja2 templates and Ansible handlers.
+- [ ] Learn conditionals, loops, and tags.
 - [ ] Organize reusable tasks into Ansible roles.
+- [ ] Automate safe package and OS maintenance across both hosts.
 - [ ] Use Ansible to maintain and deploy selected homelab services.
 - [ ] Develop a backup and recovery playbook for appropriate services.
 
