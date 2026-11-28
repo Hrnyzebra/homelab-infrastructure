@@ -39,6 +39,7 @@ The BIOS reports 8,192MB installed memory and 8,055MB available to the system at
 - [x] Intel VT for Direct I/O (VT-d) — enabled in BIOS.
 - [x] Windows reports the 256GB SK hynix M.2 PCIe SSD HealthStatus as Healthy (basic health status check; full SMART/reliability data not yet reviewed).
 - [x] Ethernet link verified in Windows: adapter status Up at 1 Gbps.
+- [x] Windows IPv4 configuration verified: address assigned, subnet mask 255.255.255.0 (/24), and default gateway present. Exact private addresses are intentionally excluded from this public document.
 
 **Privacy:** The service tag and MAC address visible in the BIOS are intentionally not reproduced here.
 
