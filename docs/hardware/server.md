@@ -25,7 +25,7 @@ The BIOS reports 8,192MB installed memory and 8,055MB available to the system at
 
 ## Hardware Acceptance Test
 
-**Status:** Initial checks passed; remaining storage and network checks are pending.
+**Status:** Initial checks passed.
 
 - [x] Exterior inspection — owner reports internal parts looked good.
 - [x] System powers on and boots.
@@ -41,17 +41,34 @@ The BIOS reports 8,192MB installed memory and 8,055MB available to the system at
 - [x] Ethernet link verified in Windows: adapter status Up at 1 Gbps.
 - [x] Windows IPv4 configuration verified: address assigned, subnet mask 255.255.255.0 (/24), and default gateway present. Exact private addresses are intentionally excluded from this public document.
 
-**Privacy:** The service tag and MAC address visible in the BIOS are intentionally not reproduced here.
+## Proxmox VE Deployment
 
-## Planned Configuration
+**Status:** Installed and web interface access verified.
 
-- Install Proxmox VE as the bare-metal hypervisor after remaining checks.
+| Setting | Result |
+|---|---|
+| Hypervisor | Proxmox VE |
+| Version shown in web interface | 9.3.1 |
+| Installation disk | 256GB SK hynix NVMe SSD |
+| Filesystem selected | ext4 |
+| Node hostname | pve |
+| Management interface | Ethernet (nic0) |
+| Network | Static IPv4 configuration on the home /24 network |
+| Web interface | Accessed successfully from the main workstation |
+| Authentication | Root login verified after resetting the installation password |
+
+The installer summary showed the configured gateway and DNS resolver. Exact internal IP addresses, DNS addresses, MAC addresses, and credentials are intentionally excluded from this public document.
+
+**Subscription notice:** The web interface displayed the standard “No valid subscription” notice. This is expected for a community installation without a paid Proxmox subscription and does not indicate an installation failure.
+
+## Planned Configuration and Upgrades
+
 - Start with a small number of lightweight virtual machines because the installed memory is limited.
 - Consider a 32GB RAM upgrade after verifying the system's memory requirements and workload needs.
 - Evaluate additional storage only after measuring actual lab requirements.
 - Connect the system to the BrosTrend switch using Ethernet.
 
-No upgrades are assumed to have been completed until they are recorded and verified here.
+No hardware upgrades are assumed to have been completed until they are recorded and verified here.
 
 ## Planned Learning Workloads
 
@@ -62,4 +79,4 @@ No upgrades are assumed to have been completed until they are recorded and verif
 
 ## Notes
 
-Keep the Dell's service tag, serial number, MAC address, Wi-Fi credentials, and exact internal IP assignment out of this public document.
+Keep the Dell's service tag, serial number, MAC address, Wi-Fi credentials, exact internal IP assignments, and passwords out of this public document.
