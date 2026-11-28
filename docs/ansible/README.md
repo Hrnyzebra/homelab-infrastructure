@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Ansible is the homelab's configuration-management and automation tool. It is being used to manage Linux systems from a central control node, beginning with the existing Ubuntu Server VM and then expanding to additional managed hosts.
+Ansible is the homelab's configuration-management and automation tool. It manages Linux systems from a central control node. The lab currently has two SSH-managed hosts: the Ubuntu Server VM and the physical Raspberry Pi.
 
 ## Control Node
 
@@ -30,6 +30,7 @@ ansible-lab/
 │   └── hosts.ini
 └── playbooks/
     ├── install-tree.yml
+    ├── prepare-managed-hosts.yml
     └── system-info.yml
 ```
 
@@ -40,27 +41,30 @@ The current inventory is:
 ```ini
 [linux_servers]
 ubuntu-server ansible_host=192.168.50.65 ansible_user=tetchy ansible_connection=ssh ansible_ssh_private_key_file=/home/tetchy/.ssh/ansible_ed25519 ansible_become_exe=/usr/bin/sudo.ws ansible_python_interpreter=/usr/bin/python3.14
+
+[raspberry_pi]
+zebzypi ansible_host=192.168.50.135 ansible_user=tetchy ansible_connection=ssh ansible_ssh_private_key_file=/home/tetchy/.ssh/ansible_ed25519 ansible_python_interpreter=/usr/bin/python3.13
 ```
 
-The `linux_servers` group contains the `ubuntu-server` host. SSH key authentication uses a dedicated Ed25519 key pair; the private key remains only on the control node and is not stored in this repository. The public key was installed for the `tetchy` account on the Ubuntu VM. A direct SSH test confirmed login without entering the account password.
+The `linux_servers` group currently contains `ubuntu-server`. The `raspberry_pi` group contains `zebzypi`. Both hosts use the same dedicated Ed25519 SSH key pair; the private key remains only on the Ansible control node and is not stored in this repository. The public key was installed for the `tetchy` account on each managed host. Direct SSH tests confirmed key-based login without entering the account password.
 
-The explicit become executable is used because Ubuntu's sudo-rs password prompt caused Ansible privilege escalation to time out. The traditional `/usr/bin/sudo.ws` executable is available and worked with Ansible's become prompt. This setting is scoped to the Ansible inventory and does not change Ubuntu's system-wide sudo configuration.
+The Ubuntu host uses the explicit become executable `/usr/bin/sudo.ws` because Ubuntu's sudo-rs password prompt caused Ansible privilege escalation to time out. This setting is scoped to the Ubuntu inventory entry and does not change Ubuntu's system-wide sudo configuration. The Pi does not currently have a become executable override.
 
-The interpreter is pinned to `/usr/bin/python3.14` to avoid Ansible's Python interpreter discovery warning.
+Python interpreters are pinned per host to avoid Ansible interpreter discovery warnings:
+- Ubuntu Server: `/usr/bin/python3.14`
+- Raspberry Pi: `/usr/bin/python3.13`
 
-Connectivity was verified with:
+Both hosts were tested together with:
 
 ```bash
-ansible linux_servers -i inventory/hosts.ini -m ping
+ansible all -i inventory/hosts.ini -m ping
 ```
 
-The command returned `SUCCESS` and `pong` over SSH without requesting the SSH account password.
-
-**Scope note:** The first SSH-managed target is the same Ubuntu VM hosting Ansible, reached through its LAN address. This confirms remote SSH execution, but the next milestone is adding a separate VM or Linux machine to the inventory.
+Both returned `SUCCESS` and `pong`.
 
 ## Administration Playbook
 
-The playbook `playbooks/install-tree.yml` currently contains:
+The playbook `playbooks/install-tree.yml` currently targets the `linux_servers` group:
 
 ```yaml
 ---
@@ -117,35 +121,83 @@ The playbook `playbooks/system-info.yml` gathers Ansible facts and prints a shor
           - "OS Family: {{ ansible_facts['os_family'] }}"
 ```
 
-This is a read-only playbook. It was updated to use the `ansible_facts` dictionary syntax rather than deprecated top-level fact variables.
+This is a read-only playbook. It uses the `ansible_facts` dictionary syntax.
+
+## Multi-Host Preparation Playbook
+
+The playbook `playbooks/prepare-managed-hosts.yml` targets `all` hosts and creates a directory and host-specific information file under the `tetchy` home directory:
+
+```yaml
+---
+- name: Prepare Ansible managed hosts
+  hosts: all
+
+  tasks:
+    - name: Create Ansible managed directory
+      ansible.builtin.file:
+        path: /home/tetchy/ansible-managed
+        state: directory
+        mode: '0755'
+
+    - name: Create a host information file
+      ansible.builtin.copy:
+        dest: /home/tetchy/ansible-managed/README.txt
+        content: |
+          Managed by Ansible
+          Inventory name: {{ inventory_hostname }}
+          Hostname: {{ ansible_facts['hostname'] }}
+          Operating system: {{ ansible_facts['distribution'] }}
+          Version: {{ ansible_facts['distribution_version'] }}
+        mode: '0644'
+```
+
+Run it with:
+
+```bash
+ansible-playbook -i inventory/hosts.ini playbooks/prepare-managed-hosts.yml
+```
+
+The playbook completed successfully on both hosts. Each host received its own `/home/tetchy/ansible-managed/README.txt` file populated with that host's inventory name, hostname, OS distribution, and version. The recap showed three successful tasks and two changes per host.
+
+The files were then inspected remotely with:
+
+```bash
+ansible all -i inventory/hosts.ini -m command -a "cat /home/tetchy/ansible-managed/README.txt"
+```
+
+The results confirmed:
+- `ubuntu-server`: Ubuntu 26.04.
+- `zebzypi`: Debian 13.7 (Trixie).
+
+The Ansible `command` module reports `CHANGED` by default because it cannot infer whether an arbitrary command changed system state. In this case, `cat` was used only to read the files.
 
 ## Concepts Practiced
 
 - [x] Installed and verified Ansible Core.
 - [x] Ran the Ansible ping module against localhost.
-- [x] Created an inventory with a host group and host alias.
-- [x] Created and executed an Ansible YAML playbook.
-- [x] Used `become: true` for privileged administration.
+- [x] Created inventory groups and host aliases.
+- [x] Created and executed Ansible YAML playbooks.
+- [x] Used `become: true` for privileged administration on Ubuntu.
 - [x] Used the `ansible.builtin.apt` module to ensure packages are present.
 - [x] Used a YAML variable to define the desired package list.
 - [x] Used the `ansible.builtin.service` module to ensure SSH is started and enabled.
 - [x] Re-ran a playbook and observed `changed=0`, demonstrating idempotency.
 - [x] Gathered system facts and printed a custom system report.
 - [x] Created a dedicated Ed25519 SSH key pair for Ansible.
-- [x] Configured SSH key authentication.
-- [x] Changed the inventory from local execution to SSH-based execution.
-- [x] Successfully ran the Ansible ping module over SSH.
-- [x] Successfully ran the system information playbook over SSH.
-- [x] Successfully ran package and SSH service management over SSH with privilege escalation.
-
-The managed target is currently the same Ubuntu VM as the control node, reached over its LAN address. No second managed machine has been added yet.
+- [x] Configured key-based SSH authentication to Ubuntu and the Raspberry Pi.
+- [x] Configured host-specific Python interpreter paths.
+- [x] Successfully ran the Ansible ping module against both hosts in one command.
+- [x] Successfully ran a read-only system information playbook over SSH.
+- [x] Successfully created host-specific files on both computers with one playbook.
+- [x] Verified the different operating systems reported by the two hosts.
 
 ## Next Learning Milestones
 
-- [ ] Add a separate Linux VM as a managed node.
-- [ ] Add a second host to the inventory and run tasks against multiple hosts.
-- [ ] Learn variables, handlers, templates, and conditional tasks.
+- [ ] Add a second Linux VM or another managed machine when useful.
+- [ ] Learn handlers, templates, conditionals, and tags.
+- [ ] Practice safe package and OS maintenance across both hosts.
 - [ ] Organize reusable tasks into Ansible roles.
 - [ ] Use Ansible to maintain and deploy selected homelab services.
+- [ ] Develop a backup and recovery playbook for appropriate services.
 
 Do not commit passwords, private SSH keys, tokens, or other secrets to this public repository.
