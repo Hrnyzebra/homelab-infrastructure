@@ -2,40 +2,54 @@
 
 ## Intended Role
 
-The Dell OptiPlex 5070 Small Form Factor desktop will become the first dedicated homelab virtualization host. It will be used for learning server administration, Linux, Windows Server, networking, and self-hosted services.
+The Dell OptiPlex 5070 Small Form Factor desktop is the first dedicated homelab virtualization host. It will be used for learning server administration, Linux, Windows Server, networking, and self-hosted services.
 
-## Advertised Specifications
+## Verified Hardware
 
-The following specifications are taken from the product listing and have not yet been physically verified.
+Specifications below were confirmed in the Dell BIOS on arrival.
 
-| Component | Advertised specification |
+| Component | Verified specification |
 |---|---|
 | System | Dell OptiPlex 5070 Small Form Factor |
+| BIOS | 1.16.0 |
 | CPU | Intel Core i5-9500 |
-| CPU cores / threads | 6 / 6 |
-| Memory | 8GB DDR4 |
-| Storage | 256GB SSD |
-| Operating system | Windows 11 Pro (listing) |
+| CPU cores | 6 |
+| Memory | 8GB DDR4 SDRAM |
+| Memory speed | 2666 MHz |
+| Memory configuration | 1 × 8GB DIMM; three slots shown empty |
+| Memory channel mode | Single channel |
+| Storage | 256GB M.2 PCIe SSD |
+| Graphics | Intel HD Graphics |
+
+The BIOS reports 8,192MB installed memory and 8,055MB available to the system at the time of inspection. The single installed 8GB DIMM is in DIMM 1.
+
+## Hardware Acceptance Test
+
+**Status:** Initial checks passed.
+
+- [x] Exterior inspection — owner reports internal parts looked good.
+- [x] System powers on and boots.
+- [x] Dell pre-boot system performance check — success; all tests passed.
+- [x] Dell memory diagnostic — passed.
+- [x] CPU model confirmed in BIOS.
+- [x] Installed memory capacity, DIMM layout, and speed confirmed in BIOS.
+- [x] M.2 PCIe storage detected in BIOS (256GB).
+- [x] BIOS version recorded.
+- [ ] Check SSD health / extended storage diagnostics.
+- [ ] Confirm Ethernet port and link operation.
+- [ ] Check Intel virtualization and VT-d settings in BIOS.
+
+**Privacy:** The service tag and MAC address visible in the BIOS are intentionally not reproduced here.
 
 ## Planned Configuration
 
-- Install Proxmox VE as the bare-metal hypervisor after hardware inspection.
+- Install Proxmox VE as the bare-metal hypervisor after remaining checks.
 - Start with a small number of lightweight virtual machines because the installed memory is limited.
-- Evaluate a memory upgrade after checking the installed DIMM layout and system compatibility.
+- Consider a 32GB RAM upgrade after verifying the system's memory requirements and workload needs.
 - Evaluate additional storage only after measuring actual lab requirements.
 - Connect the system to the BrosTrend switch using Ethernet.
 
 No upgrades are assumed to have been completed until they are recorded and verified here.
-
-## Initial Acceptance Checklist
-
-- [ ] Inspect exterior condition and service tag privately.
-- [ ] Confirm CPU model in BIOS or the operating system.
-- [ ] Confirm installed RAM capacity, DIMM count, and speed.
-- [ ] Check SSD health and capacity.
-- [ ] Confirm Ethernet port and link operation.
-- [ ] Check BIOS version and virtualization support.
-- [ ] Record verified hardware details.
 
 ## Planned Learning Workloads
 
@@ -46,4 +60,4 @@ No upgrades are assumed to have been completed until they are recorded and verif
 
 ## Notes
 
-Keep the Dell's service tag, serial number, MAC address, and exact internal IP assignment out of this public document.
+Keep the Dell's service tag, serial number, MAC address, Wi-Fi credentials, and exact internal IP assignment out of this public document.
