@@ -25,7 +25,7 @@ The BIOS reports 8,192MB installed memory and 8,055MB available to the system at
 
 ## Hardware Acceptance Test
 
-**Status:** Initial checks passed.
+**Status:** Initial checks passed; remaining storage and network checks are pending.
 
 - [x] Exterior inspection — owner reports internal parts looked good.
 - [x] System powers on and boots.
@@ -35,9 +35,10 @@ The BIOS reports 8,192MB installed memory and 8,055MB available to the system at
 - [x] Installed memory capacity, DIMM layout, and speed confirmed in BIOS.
 - [x] M.2 PCIe storage detected in BIOS (256GB).
 - [x] BIOS version recorded.
+- [x] Intel Virtualization Technology (VT-x) — enabled in BIOS.
+- [x] Intel VT for Direct I/O (VT-d) — enabled in BIOS.
 - [ ] Check SSD health / extended storage diagnostics.
 - [ ] Confirm Ethernet port and link operation.
-- [ ] Check Intel virtualization and VT-d settings in BIOS.
 
 **Privacy:** The service tag and MAC address visible in the BIOS are intentionally not reproduced here.
 
