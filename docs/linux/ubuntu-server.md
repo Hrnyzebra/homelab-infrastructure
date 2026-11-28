@@ -59,7 +59,7 @@ The update process reported that the current user session was running some outda
 
 - [x] Verified SSH service is active.
 - [x] Enabled SSH to start automatically at boot.
-- [ ] Connect from the Windows workstation using SSH.
+- [x] Connected successfully from the Windows workstation using SSH to the Ubuntu VM.
 - [ ] Record a DHCP reservation or configure a stable address through the router.
 - [ ] Practice Linux users, permissions, services, logs, and networking commands.
 
